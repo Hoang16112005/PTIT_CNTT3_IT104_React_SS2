@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function getStudentSumary({name, age, listMonHoc}){
+            let result = 0;
+            for(let i=0; i<listMonHoc.length; i++){
+                result += listMonHoc[i].score;
+            }
+            let avg = (result / listMonHoc.length).toFixed(2);
+            
+            let skill = "";
+            if(avg >= 8.5){
+                skill = "Học sinh giỏi";
+            }else if(avg >= 7){
+                skill = "Học sinh khá";
+            }else if(avg >= 5){
+                skill = "Học sinh trung bình";
+            }else{
+                skill = "Học sinh yếu";
+            }
+
+            let high = listMonHoc[0];
+            let low = listMonHoc[0];
+            for(let i=0; i<listMonHoc.length; i++){
+                if(listMonHoc[i].score > high.score){
+                    high = listMonHoc[i];
+                }
+                if(listMonHoc[i].score < low.score){
+                    low = listMonHoc[i];
+                }
+            }
+
+            console.log(`${name} is ${age} years old.`);
+            console.log(`Average score: ${avg} -> ${skill}`);
+            console.log(`Best subject: ${high.subject} (${high.score})`);
+            console.log(`Weakest subject: ${low.subject} (${low.score})`);
+            
+        }
+
+
+        getStudentSumary({
+            name: "Dev",
+            age: 20,
+            listMonHoc: [
+                {subject: "Math", score: 9},
+                {subject: "Englist", score: 7.5},
+                {subject: "Physics", score: 6},
+                {subject: "Literature", score: 8.5},
+            ]
+        })
+    </script>
+</body>
+</html>

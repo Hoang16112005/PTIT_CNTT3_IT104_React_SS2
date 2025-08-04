@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>  
+        let phonebook = [];
+        const addContact = (name, phone, email) => {
+            let contact = {
+                name: name,
+                phone: phone,
+                email: email
+            };
+            phonebook.push(contact);
+        }
+        for (let i = 0; i < 3; i++) {
+            let name = prompt("Nhập tên liên hệ:");
+            let phone = prompt("Nhập số điện thoại:");
+            let email = prompt("Nhập email:");
+            addContact(name, phone, email);
+        }
+        console.log(phonebook);
+        
+    </script>
+</body>
+</html>
